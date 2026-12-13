@@ -1,0 +1,1537 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>A2 English Lesson: Buying Christmas Presents</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            forest: {
+              50: '#f2f7f4',
+              100: '#dfece4',
+              200: '#c0d9ca',
+              600: '#2d5a42',
+              700: '#234734',
+              800: '#1b3829',
+              900: '#14291e',
+            },
+            cranberry: {
+              50: '#fdf3f4',
+              100: '#fbe5e8',
+              200: '#f6cdd3',
+              600: '#9e2a3b',
+              700: '#82202f',
+              800: '#6b1c28',
+            },
+            cream: {
+              50: '#fcfaf5',
+              100: '#f7f2e7',
+              200: '#ede3ce',
+              300: '#dfd0b0',
+            },
+            gold: {
+              100: '#fbf3db',
+              300: '#ebd083',
+              500: '#c59b27',
+              600: '#a67f1a',
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            serif: ['Playfair Display', 'serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #fcfaf5;
+      color: #1f2924;
+      background-image: radial-gradient(#dfd0b0 0.75px, transparent 0.75px);
+      background-size: 24px 24px;
+    }
+
+    /* Subtle custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f7f2e7;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #c0d9ca;
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #2d5a42;
+    }
+
+    /* Flip card effect for Warm-up */
+    .flip-card {
+      perspective: 1000px;
+      cursor: pointer;
+    }
+    .flip-card-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.55s cubic-bezier(0.4, 0.2, 0.2, 1);
+      transform-style: preserve-3d;
+    }
+    .flip-card.flipped .flip-card-inner {
+      transform: rotateY(180deg);
+    }
+    .flip-card-front, .flip-card-back {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      -webkit-backface-visibility: hidden;
+      backface-visibility: hidden;
+      border-radius: 1rem;
+    }
+    .flip-card-back {
+      transform: rotateY(180deg);
+    }
+
+    /* Smooth stage transition */
+    .stage-panel {
+      animation: fadeSlideIn 0.3s ease-out;
+    }
+    @keyframes fadeSlideIn {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Highlighted vocabulary in Reading */
+    .vocab-highlight {
+      background-color: #fbf3db;
+      color: #82202f;
+      font-weight: 600;
+      padding: 1px 6px;
+      border-radius: 6px;
+      border-bottom: 2px solid #c59b27;
+      transition: all 0.25s ease;
+    }
+    .vocab-plain {
+      background-color: transparent;
+      color: inherit;
+      font-weight: 500;
+      padding: 0;
+      border-bottom: none;
+      transition: all 0.25s ease;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col font-sans antialiased selection:bg-gold-300 selection:text-forest-900">
+
+  <!-- Top Festive Header -->
+  <header class="bg-forest-800 text-cream-50 shadow-md sticky top-0 z-40 border-b-4 border-gold-500">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <!-- Subtle Pine & Star SVG Emblem -->
+        <div class="w-10 h-10 rounded-xl bg-forest-700 border border-gold-500/50 flex items-center justify-center shrink-0 shadow-inner">
+          <svg class="w-6 h-6 text-gold-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2l2.5 5H9.5L12 2z" fill="currentColor" class="text-gold-300"/>
+            <path d="M12 6l4.5 6.5h-9L12 6z"/>
+            <path d="M12 11l6 7.5H6L12 11z"/>
+            <path d="M12 18.5V22"/>
+            <path d="M9 22h6"/>
+          </svg>
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full bg-cranberry-600 text-white">Level A2 • Adult</span>
+            <span class="text-xs text-cream-200 hidden sm:inline">60–75 min Interactive Lesson</span>
+          </div>
+          <h1 class="font-serif text-xl sm:text-2xl font-bold tracking-tight text-cream-50">Buying Christmas Presents</h1>
+        </div>
+      </div>
+
+      <!-- Teacher Mode / Lesson Progress Pill -->
+      <div class="flex items-center gap-3">
+        <button id="toggleTeacherNotesBtn" onclick="toggleTeacherNotes()" class="text-xs sm:text-sm px-3 py-1.5 rounded-lg bg-forest-700 hover:bg-forest-600 text-cream-100 border border-cream-200/20 transition flex items-center gap-1.5">
+          <svg class="w-4 h-4 text-gold-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          <span id="teacherNotesLabel">Teacher Tips: ON</span>
+        </button>
+        <div class="hidden md:flex items-center gap-2 bg-forest-900/60 px-3 py-1.5 rounded-lg border border-forest-600">
+          <span class="text-xs text-cream-200">Stage</span>
+          <span id="headerStageCounter" class="text-sm font-bold text-gold-300">1 / 9</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Stage Navigation Bar -->
+    <nav aria-label="Lesson Stages" class="bg-forest-900/90 border-t border-forest-700">
+      <div class="max-w-6xl mx-auto px-3 sm:px-6 py-2 flex items-center gap-1.5 overflow-x-auto no-scrollbar" id="stageNavContainer">
+        <!-- Populated dynamically via JS -->
+      </div>
+    </nav>
+  </header>
+
+  <!-- Main Lesson Content Container -->
+  <main class="flex-grow max-w-5xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+    
+    <!-- STAGE 1: WARM-UP -->
+    <section id="stage-1" class="stage-panel space-y-6">
+      <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-cream-200">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <span class="text-xs font-bold uppercase tracking-wider text-cranberry-600 bg-cranberry-50 px-3 py-1 rounded-full">Stage 1 • Warm-up (5–7 mins)</span>
+          <span class="text-xs text-gray-500">Click any card to flip & reveal follow-up prompts</span>
+        </div>
+        <h2 class="font-serif text-2xl sm:text-3xl font-bold text-forest-800 mb-2">Holiday Gift Vibes</h2>
+        <p class="text-gray-600 text-base">Let’s warm up! Click the festive cards below to reveal conversation questions and share your personal experiences.</p>
+
+        <div class="teacher-tip mt-4 p-3.5 rounded-xl bg-forest-50 border-l-4 border-forest-600 text-sm text-forest-900">
+          <strong>Methodological Tip:</strong> Keep the tone light and conversational. Encourage full sentences in Past Simple and Present Simple, gently noting any emergent gift-related vocabulary on the board/chat.
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mt-6">
+          <!-- Card 1 -->
+          <div class="flip-card h-52" onclick="this.classList.toggle('flipped')">
+            <div class="flip-card-inner">
+              <div class="flip-card-front bg-gradient-to-br from-forest-700 to-forest-800 text-cream-50 p-6 flex flex-col justify-between shadow-md border border-forest-600">
+                <div class="flex justify-between items-center">
+                  <span class="text-xs uppercase tracking-wider text-gold-300 font-semibold">Question 1</span>
+                  <span class="text-xl">🛍️</span>
+                </div>
+                <p class="font-serif text-xl font-semibold leading-snug">Are you an "early bird" or a "last-minute" shopper?</p>
+                <span class="text-xs text-cream-200/80 flex items-center gap-1">Tap card for follow-up &rarr;</span>
+              </div>
+              <div class="flip-card-back bg-cream-100 text-forest-900 p-6 flex flex-col justify-between shadow-md border-2 border-gold-500">
+                <span class="text-xs uppercase tracking-wider text-cranberry-600 font-bold">Follow-up Prompts</span>
+                <ul class="text-sm space-y-2 text-gray-700 list-disc pl-4">
+                  <li>When do you usually start buying Christmas or New Year presents?</li>
+                  <li>Do you prefer crowded shopping malls or online shopping from your sofa?</li>
+                </ul>
+                <span class="text-xs text-gray-500">Tap to flip back</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 2 -->
+          <div class="flip-card h-52" onclick="this.classList.toggle('flipped')">
+            <div class="flip-card-inner">
+              <div class="flip-card-front bg-gradient-to-br from-cranberry-700 to-cranberry-800 text-cream-50 p-6 flex flex-col justify-between shadow-md border border-cranberry-600">
+                <div class="flex justify-between items-center">
+                  <span class="text-xs uppercase tracking-wider text-gold-300 font-semibold">Question 2</span>
+                  <span class="text-xl">🎁</span>
+                </div>
+                <p class="font-serif text-xl font-semibold leading-snug">What is the best present you have ever received?</p>
+                <span class="text-xs text-cream-200/80 flex items-center gap-1">Tap card for follow-up &rarr;</span>
+              </div>
+              <div class="flip-card-back bg-cream-100 text-forest-900 p-6 flex flex-col justify-between shadow-md border-2 border-gold-500">
+                <span class="text-xs uppercase tracking-wider text-cranberry-600 font-bold">Follow-up Prompts</span>
+                <ul class="text-sm space-y-2 text-gray-700 list-disc pl-4">
+                  <li>Who gave it to you, and why was it so special?</li>
+                  <li>Was it a big surprise, or did you ask for it?</li>
+                </ul>
+                <span class="text-xs text-gray-500">Tap to flip back</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 3 -->
+          <div class="flip-card h-52" onclick="this.classList.toggle('flipped')">
+            <div class="flip-card-inner">
+              <div class="flip-card-front bg-gradient-to-br from-forest-700 to-forest-800 text-cream-50 p-6 flex flex-col justify-between shadow-md border border-forest-600">
+                <div class="flex justify-between items-center">
+                  <span class="text-xs uppercase tracking-wider text-gold-300 font-semibold">Question 3</span>
+                  <span class="text-xl">😅</span>
+                </div>
+                <p class="font-serif text-xl font-semibold leading-snug">Have you ever received a strange or funny gift?</p>
+                <span class="text-xs text-cream-200/80 flex items-center gap-1">Tap card for follow-up &rarr;</span>
+              </div>
+              <div class="flip-card-back bg-cream-100 text-forest-900 p-6 flex flex-col justify-between shadow-md border-2 border-gold-500">
+                <span class="text-xs uppercase tracking-wider text-cranberry-600 font-bold">Follow-up Prompts</span>
+                <ul class="text-sm space-y-2 text-gray-700 list-disc pl-4">
+                  <li>What was it? How did you react when you opened it?</li>
+                  <li>Did you keep it, give it away, or hide it in a cupboard?</li>
+                </ul>
+                <span class="text-xs text-gray-500">Tap to flip back</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 4 -->
+          <div class="flip-card h-52" onclick="this.classList.toggle('flipped')">
+            <div class="flip-card-inner">
+              <div class="flip-card-front bg-gradient-to-br from-cranberry-700 to-cranberry-800 text-cream-50 p-6 flex flex-col justify-between shadow-md border border-cranberry-600">
+                <div class="flex justify-between items-center">
+                  <span class="text-xs uppercase tracking-wider text-gold-300 font-semibold">Question 4</span>
+                  <span class="text-xl">✨</span>
+                </div>
+                <p class="font-serif text-xl font-semibold leading-snug">Do you enjoy giving presents more than getting them?</p>
+                <span class="text-xs text-cream-200/80 flex items-center gap-1">Tap card for follow-up &rarr;</span>
+              </div>
+              <div class="flip-card-back bg-cream-100 text-forest-900 p-6 flex flex-col justify-between shadow-md border-2 border-gold-500">
+                <span class="text-xs uppercase tracking-wider text-cranberry-600 font-bold">Follow-up Prompts</span>
+                <ul class="text-sm space-y-2 text-gray-700 list-disc pl-4">
+                  <li>How do you feel when someone really loves the gift you chose?</li>
+                  <li>Do you like making handmade gifts or buying things?</li>
+                </ul>
+                <span class="text-xs text-gray-500">Tap to flip back</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STAGE 2: LEAD-IN -->
+    <section id="stage-2" class="stage-panel hidden space-y-6">
+      <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-cream-200">
+        <span class="text-xs font-bold uppercase tracking-wider text-cranberry-600 bg-cranberry-50 px-3 py-1 rounded-full">Stage 2 • Lead-in (5 mins)</span>
+        <h2 class="font-serif text-2xl sm:text-3xl font-bold text-forest-800 mt-3 mb-2">The Gift-Buying Challenge</h2>
+        <p class="text-gray-600">Every December, adults face the same question: <em>"What on earth should I buy?"</em> Choose the person who is the hardest to shop for in your life.</p>
+
+        <div class="teacher-tip mt-4 p-3.5 rounded-xl bg-forest-50 border-l-4 border-forest-600 text-sm text-forest-900">
+          <strong>Methodological Tip:</strong> Ask the student to click their choice, read the mini-prompt that appears, and explain their reasoning. This naturally bridges into why we need specific vocabulary for gift shopping.
+        </div>
+
+        <h3 class="font-semibold text-lg text-forest-800 mt-6 mb-3">Who is the hardest person to buy a Christmas gift for?</h3>
+        <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3" id="leadInOptions">
+          <button onclick="selectLeadIn('partner')" data-choice="partner" class="leadin-btn p-4 rounded-xl border-2 border-cream-200 bg-cream-50 hover:border-forest-600 transition text-center flex flex-col items-center gap-2">
+            <span class="text-3xl">❤️</span>
+            <span class="font-semibold text-sm text-forest-900">Partner / Spouse</span>
+          </button>
+          <button onclick="selectLeadIn('parents')" data-choice="parents" class="leadin-btn p-4 rounded-xl border-2 border-cream-200 bg-cream-50 hover:border-forest-600 transition text-center flex flex-col items-center gap-2">
+            <span class="text-3xl">🏡</span>
+            <span class="font-semibold text-sm text-forest-900">Parents / In-laws</span>
+          </button>
+          <button onclick="selectLeadIn('boss')" data-choice="boss" class="leadin-btn p-4 rounded-xl border-2 border-cream-200 bg-cream-50 hover:border-forest-600 transition text-center flex flex-col items-center gap-2">
+            <span class="text-3xl">💼</span>
+            <span class="font-semibold text-sm text-forest-900">Boss / Colleagues</span>
+          </button>
+          <button onclick="selectLeadIn('friends')" data-choice="friends" class="leadin-btn p-4 rounded-xl border-2 border-cream-200 bg-cream-50 hover:border-forest-600 transition text-center flex flex-col items-center gap-2">
+            <span class="text-3xl">🥂</span>
+            <span class="font-semibold text-sm text-forest-900">Close Friends</span>
+          </button>
+          <button onclick="selectLeadIn('santa')" data-choice="santa" class="leadin-btn p-4 rounded-xl border-2 border-cream-200 bg-cream-50 hover:border-forest-600 transition text-center flex flex-col items-center gap-2 col-span-2 sm:col-span-1">
+            <span class="text-3xl">🎅</span>
+            <span class="font-semibold text-sm text-forest-900">Secret Santa</span>
+          </button>
+        </div>
+
+        <!-- Dynamic Reaction Box -->
+        <div id="leadInFeedback" class="hidden mt-6 p-5 rounded-2xl bg-gold-100/70 border border-gold-300">
+          <div class="flex items-start gap-3">
+            <span class="text-2xl mt-0.5" id="leadInEmoji">💡</span>
+            <div>
+              <h4 class="font-bold text-forest-900 text-lg" id="leadInTitle">Title</h4>
+              <p class="text-gray-700 mt-1" id="leadInText">Text</p>
+              <p class="text-sm font-semibold text-cranberry-700 mt-3" id="leadInQuestion">Discussion prompt</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STAGE 3: VOCABULARY PRESENTATION & PRACTICE -->
+    <section id="stage-3" class="stage-panel hidden space-y-6">
+      <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-cream-200">
+        <span class="text-xs font-bold uppercase tracking-wider text-cranberry-600 bg-cranberry-50 px-3 py-1 rounded-full">Stage 3 • Vocabulary & Practice (20–25 mins)</span>
+        <h2 class="font-serif text-2xl sm:text-3xl font-bold text-forest-800 mt-3 mb-2">Smart Holiday Shopping Vocabulary</h2>
+        <p class="text-gray-600">Explore 10 essential words and phrases for buying Christmas presents, then complete the three practice steps below.</p>
+
+        <div class="teacher-tip mt-4 p-3.5 rounded-xl bg-forest-50 border-l-4 border-forest-600 text-sm text-forest-900">
+          <strong>Methodological Tip:</strong> Follow the MFP sequence (Meaning, Form, Pronunciation). Have the student read the contextual mini-dialogues first, click the target terms to check meaning & pronunciation, and drill tricky sounds like <em>receipt</em> /rɪˈsiːt/ (silent 'p') and <em>thoughtful</em> /ˈθɔːtfəl/.
+        </div>
+
+        <!-- Sub-tabs inside Stage 3 -->
+        <div class="flex flex-wrap gap-2 mt-6 border-b border-cream-200 pb-3">
+          <button onclick="switchVocabTab('context')" id="vtab-context" class="vocab-subtab px-4 py-2 rounded-xl text-sm font-semibold bg-forest-700 text-white shadow-sm">1. Context & Definitions</button>
+          <button onclick="switchVocabTab('controlled')" id="vtab-controlled" class="vocab-subtab px-4 py-2 rounded-xl text-sm font-semibold bg-cream-100 text-forest-800 hover:bg-cream-200">2. Controlled Practice</button>
+          <button onclick="switchVocabTab('semicontrolled')" id="vtab-semicontrolled" class="vocab-subtab px-4 py-2 rounded-xl text-sm font-semibold bg-cream-100 text-forest-800 hover:bg-cream-200">3. Semi-Controlled</button>
+          <button onclick="switchVocabTab('freer')" id="vtab-freer" class="vocab-subtab px-4 py-2 rounded-xl text-sm font-semibold bg-cream-100 text-forest-800 hover:bg-cream-200">4. Freer Practice</button>
+        </div>
+
+        <!-- 3A: CONTEXT & INTERACTIVE GLOSSARY -->
+        <div id="vocab-panel-context" class="mt-6 space-y-6">
+          <!-- Mini Dialogues in Context -->
+          <div class="bg-cream-50 rounded-2xl p-5 border border-cream-200 space-y-4">
+            <h3 class="font-serif text-lg font-bold text-forest-800 flex items-center gap-2">
+              <span>💬</span> Read the words in real conversations:
+            </h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm leading-relaxed">
+              <div class="bg-white p-4 rounded-xl border border-cream-200 shadow-sm">
+                <p class="text-xs font-bold uppercase text-forest-600 mb-1">Dialogue A: Planning Ahead</p>
+                <p><strong>Mia:</strong> Have you started your Christmas shopping yet?</p>
+                <p class="mt-1"><strong>Leo:</strong> Yes! My sister sent me her <button onclick="showVocabModal(0)" class="font-bold text-cranberry-700 underline decoration-gold-500 decoration-2 hover:bg-gold-100 px-1 rounded">wish list</button>, so I bought her a warm scarf. I'm <button onclick="showVocabModal(4)" class="font-bold text-cranberry-700 underline decoration-gold-500 decoration-2 hover:bg-gold-100 px-1 rounded">on a tight budget</button> this year, so I want <button onclick="showVocabModal(6)" class="font-bold text-cranberry-700 underline decoration-gold-500 decoration-2 hover:bg-gold-100 px-1 rounded">practical</button> gifts that she will actually use.</p>
+                <p class="mt-1"><strong>Mia:</strong> Good idea! Make sure you keep the <button onclick="showVocabModal(2)" class="font-bold text-cranberry-700 underline decoration-gold-500 decoration-2 hover:bg-gold-100 px-1 rounded">receipt</button> in case she needs <button onclick="showVocabModal(8)" class="font-bold text-cranberry-700 underline decoration-gold-500 decoration-2 hover:bg-gold-100 px-1 rounded">to exchange</button> it for another colour.</p>
+              </div>
+              <div class="bg-white p-4 rounded-xl border border-cream-200 shadow-sm">
+                <p class="text-xs font-bold uppercase text-cranberry-600 mb-1">Dialogue B: December 24th Panic</p>
+                <p><strong>Sam:</strong> Help! I need a <button onclick="showVocabModal(7)" class="font-bold text-cranberry-700 underline decoration-gold-500 decoration-2 hover:bg-gold-100 px-1 rounded">last-minute</button> present for my boss!</p>
+                <p class="mt-1"><strong>Nina:</strong> Don't panic. Buy a <button onclick="showVocabModal(1)" class="font-bold text-cranberry-700 underline decoration-gold-500 decoration-2 hover:bg-gold-100 px-1 rounded">gift voucher</button> for a nice coffee shop and write a <button onclick="showVocabModal(5)" class="font-bold text-cranberry-700 underline decoration-gold-500 decoration-2 hover:bg-gold-100 px-1 rounded">thoughtful</button> card.</p>
+                <p class="mt-1"><strong>Sam:</strong> Brilliant! Now I just need some festive <button onclick="showVocabModal(3)" class="font-bold text-cranberry-700 underline decoration-gold-500 decoration-2 hover:bg-gold-100 px-1 rounded">wrapping paper</button> so I can <button onclick="showVocabModal(9)" class="font-bold text-cranberry-700 underline decoration-gold-500 decoration-2 hover:bg-gold-100 px-1 rounded">wrap</button> it tonight.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Interactive 10 Vocabulary Cards -->
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <h3 class="font-semibold text-forest-800">Click any vocabulary card to inspect meaning, pronunciation & translation:</h3>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" id="vocabCardsGrid">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+        </div>
+
+        <!-- 3B: CONTROLLED PRACTICE -->
+        <div id="vocab-panel-controlled" class="hidden mt-6 space-y-5">
+          <div class="bg-cream-50 p-5 rounded-2xl border border-cream-200">
+            <h3 class="font-serif text-xl font-bold text-forest-800">Controlled Practice: Complete the Sentences</h3>
+            <p class="text-sm text-gray-600 mt-1">Choose the correct word or phrase from each dropdown menu to complete the 10 sentences. Pay attention to grammar and context!</p>
+            
+            <div id="controlledQuizContainer" class="mt-5 space-y-3.5">
+              <!-- Populated by JS -->
+            </div>
+
+            <div class="mt-6 flex flex-wrap items-center gap-3">
+              <button onclick="checkControlledQuiz()" class="px-5 py-2.5 rounded-xl bg-forest-700 hover:bg-forest-800 text-white font-semibold text-sm shadow-sm transition">Check Answers</button>
+              <button onclick="resetControlledQuiz()" class="px-4 py-2.5 rounded-xl bg-white hover:bg-cream-100 text-gray-700 border border-cream-300 font-semibold text-sm transition">Reset</button>
+              <span id="controlledScoreBadge" class="hidden px-3.5 py-1.5 rounded-full text-sm font-bold"></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3C: SEMI-CONTROLLED PRACTICE -->
+        <div id="vocab-panel-semicontrolled" class="hidden mt-6 space-y-5">
+          <div class="bg-cream-50 p-5 rounded-2xl border border-cream-200">
+            <h3 class="font-serif text-xl font-bold text-forest-800">Semi-Controlled Practice: Make It True For You</h3>
+            <p class="text-sm text-gray-600 mt-1">Complete each sentence stem with your own real-life ideas (or say your answers aloud with your teacher). All 10 target items are included.</p>
+
+            <div id="semiControlledContainer" class="mt-5 space-y-4">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+        </div>
+
+        <!-- 3D: FREER PRACTICE -->
+        <div id="vocab-panel-freer" class="hidden mt-6 space-y-5">
+          <div class="bg-gradient-to-br from-forest-800 to-forest-900 text-cream-50 p-6 rounded-2xl shadow-md">
+            <div class="flex items-center gap-2 text-gold-300 text-xs font-bold uppercase tracking-wider">
+              <span>🎭 Roleplay & Speaking Challenge</span>
+            </div>
+            <h3 class="font-serif text-2xl font-bold mt-1">The Christmas Eve Shopping Emergency</h3>
+            <p class="text-cream-100 text-sm mt-2 leading-relaxed">
+              <strong>Situation:</strong> It is December 24th at 4:30 PM, and the shops close at 6:00 PM! You still need to buy a gift for your colleague (you don't know them well) and your best friend. You are talking to a helpful shop assistant (your teacher) in a busy department store.
+            </p>
+            <div class="mt-4 p-4 rounded-xl bg-forest-950/60 border border-forest-600 text-sm space-y-1.5">
+              <p class="font-semibold text-gold-300">Your Goals in the Conversation:</p>
+              <ul class="list-disc pl-5 text-cream-100 space-y-1">
+                <li>Explain your budget and ask for gift ideas.</li>
+                <li>Discuss whether a gift should be practical or thoughtful.</li>
+                <li>Ask about gift vouchers, receipts, exchanging items, and wrapping paper!</li>
+              </ul>
+            </div>
+
+            <!-- Interactive Checklist -->
+            <div class="mt-5">
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-xs font-bold uppercase tracking-wider text-gold-300">Vocabulary Checklist (Click words as you use them!)</span>
+                <span id="freerCounter" class="text-xs font-semibold bg-cranberry-600 text-white px-2.5 py-0.5 rounded-full">0 / 10 used</span>
+              </div>
+              <div id="freerChecklist" class="grid grid-cols-2 sm:grid-cols-5 gap-2">
+                <!-- Populated by JS -->
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STAGE 4: PRE-READING -->
+    <section id="stage-4" class="stage-panel hidden space-y-6">
+      <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-cream-200">
+        <span class="text-xs font-bold uppercase tracking-wider text-cranberry-600 bg-cranberry-50 px-3 py-1 rounded-full">Stage 4 • Pre-Reading (4–5 mins)</span>
+        <h2 class="font-serif text-2xl sm:text-3xl font-bold text-forest-800 mt-3 mb-2">Predict the Forum Discussion</h2>
+        <p class="text-gray-600">Before we read a popular online holiday forum thread, look at the title and tags below. What do you think people will talk about?</p>
+
+        <div class="teacher-tip mt-4 p-3.5 rounded-xl bg-forest-50 border-l-4 border-forest-600 text-sm text-forest-900">
+          <strong>Methodological Tip:</strong> Predicting activates schemata and builds curiosity. Ask the student to choose 2–3 topics they expect to see and give a quick reason before moving to Stage 5.
+        </div>
+
+        <!-- Forum Preview Banner -->
+        <div class="mt-6 p-5 rounded-2xl bg-cream-100 border-2 border-cream-300">
+          <div class="flex flex-wrap items-center gap-2 text-xs font-semibold text-forest-700 mb-2">
+            <span class="px-2.5 py-0.5 rounded-full bg-forest-700 text-white">r/HolidaySurvival</span>
+            <span>• Posted by u/WinterPlanner • 4 hours ago</span>
+          </div>
+          <h3 class="font-serif text-xl sm:text-2xl font-bold text-forest-900">
+            "Help! What is your #1 rule for buying Christmas presents—and your funniest gift disaster?"
+          </h3>
+          <div class="flex flex-wrap gap-2 mt-3">
+            <span class="text-xs px-2.5 py-1 rounded-md bg-white border border-cream-300 text-gray-700">#GiftAdvice</span>
+            <span class="text-xs px-2.5 py-1 rounded-md bg-white border border-cream-300 text-gray-700">#BudgetShopping</span>
+            <span class="text-xs px-2.5 py-1 rounded-md bg-white border border-cream-300 text-gray-700">#ChristmasFails</span>
+            <span class="text-xs px-2.5 py-1 rounded-md bg-white border border-cream-300 text-gray-700">#SecretSanta</span>
+          </div>
+        </div>
+
+        <!-- Interactive Prediction Checkboxes -->
+        <div class="mt-6">
+          <p class="font-semibold text-forest-800 mb-3">Which of these ideas do you predict will appear in the comments? (Click to select)</p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" id="predictionCards">
+            <button onclick="togglePrediction(this)" class="pred-btn text-left p-4 rounded-xl border-2 border-cream-200 bg-cream-50 hover:border-forest-600 transition flex items-start gap-3">
+              <span class="w-5 h-5 rounded border border-gray-400 flex items-center justify-center text-xs mt-0.5 shrink-0 check-box"></span>
+              <span class="text-sm text-gray-800">Someone bought the wrong size clothes and forgot the receipt.</span>
+            </button>
+            <button onclick="togglePrediction(this)" class="pred-btn text-left p-4 rounded-xl border-2 border-cream-200 bg-cream-50 hover:border-forest-600 transition flex items-start gap-3">
+              <span class="w-5 h-5 rounded border border-gray-400 flex items-center justify-center text-xs mt-0.5 shrink-0 check-box"></span>
+              <span class="text-sm text-gray-800">Advice about asking people for a wish list before shopping.</span>
+            </button>
+            <button onclick="togglePrediction(this)" class="pred-btn text-left p-4 rounded-xl border-2 border-cream-200 bg-cream-50 hover:border-forest-600 transition flex items-start gap-3">
+              <span class="w-5 h-5 rounded border border-gray-400 flex items-center justify-center text-xs mt-0.5 shrink-0 check-box"></span>
+              <span class="text-sm text-gray-800">A funny story about wrapping the wrong gift by mistake.</span>
+            </button>
+            <button onclick="togglePrediction(this)" class="pred-btn text-left p-4 rounded-xl border-2 border-cream-200 bg-cream-50 hover:border-forest-600 transition flex items-start gap-3">
+              <span class="w-5 h-5 rounded border border-gray-400 flex items-center justify-center text-xs mt-0.5 shrink-0 check-box"></span>
+              <span class="text-sm text-gray-800">Tips for buying presents when you don't have much money.</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STAGE 5: READING (FORUM DISCUSSION) -->
+    <section id="stage-5" class="stage-panel hidden space-y-6">
+      <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-cream-200">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
+          <span class="text-xs font-bold uppercase tracking-wider text-cranberry-600 bg-cranberry-50 px-3 py-1 rounded-full">Stage 5 • Reading (10–12 mins)</span>
+          
+          <!-- Toggle Vocabulary Highlight -->
+          <button id="toggleHighlightBtn" onclick="toggleVocabHighlights()" class="px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-gold-100 text-forest-900 border border-gold-500 hover:bg-gold-300/50 transition flex items-center gap-2">
+            <span>✨</span>
+            <span id="highlightBtnText">Highlight Target Vocabulary: ON</span>
+          </button>
+        </div>
+
+        <h2 class="font-serif text-2xl sm:text-3xl font-bold text-forest-800 mb-2">FestiveThread: Top Gift Advice & Funny Confessions</h2>
+        <p class="text-gray-600 text-sm mb-5">Read the forum discussion below. First, check if your predictions from Stage 4 were right! Notice how all 10 vocabulary words are used naturally.</p>
+
+        <div class="teacher-tip mb-6 p-3.5 rounded-xl bg-forest-50 border-l-4 border-forest-600 text-sm text-forest-900">
+          <strong>Methodological Tip:</strong> Have the student read each forum post aloud (or assign roles between teacher and student). Pause briefly after each comment to react to the humour before moving to Stage 6 comprehension.
+        </div>
+
+        <!-- Forum Thread UI -->
+        <div class="bg-cream-50 rounded-2xl border border-cream-300 overflow-hidden shadow-inner">
+          <!-- Forum Top Bar -->
+          <div class="bg-forest-800 text-cream-50 px-5 py-3.5 flex items-center justify-between">
+            <div class="flex items-center gap-2.5">
+              <span class="w-3 h-3 rounded-full bg-cranberry-600"></span>
+              <span class="w-3 h-3 rounded-full bg-gold-500"></span>
+              <span class="w-3 h-3 rounded-full bg-forest-200"></span>
+              <span class="font-semibold text-sm ml-1">FestiveThread.com / Holiday-Advice-Confessions</span>
+            </div>
+            <span class="text-xs text-cream-200 hidden sm:inline">4 Replies • Sorted by Top</span>
+          </div>
+
+          <!-- Original Post -->
+          <div class="p-5 sm:p-6 bg-white border-b border-cream-200">
+            <div class="flex items-center gap-3 mb-2">
+              <div class="w-9 h-9 rounded-full bg-forest-700 text-white font-bold flex items-center justify-center text-sm">WP</div>
+              <div>
+                <p class="text-sm font-bold text-forest-900">@WinterPlanner <span class="text-xs font-normal text-gray-500">• Original Poster</span></p>
+                <p class="text-xs text-gray-400">December 12 • 14:20</p>
+              </div>
+            </div>
+            <h3 class="font-serif text-lg sm:text-xl font-bold text-forest-900 mt-2">
+              What is your #1 rule for buying Christmas presents—and your funniest gift disaster?
+            </h3>
+            <p class="text-gray-700 text-sm sm:text-base mt-2 leading-relaxed">
+              Hi everyone! Every December I get stressed about shopping for family and colleagues. Share your best advice for choosing great gifts, plus any funny mistakes you have made!
+            </p>
+          </div>
+
+          <!-- Forum Replies -->
+          <div class="divide-y divide-cream-200">
+            
+            <!-- Reply 1 -->
+            <div class="p-5 sm:p-6 hover:bg-cream-100/40 transition">
+              <div class="flex items-center justify-between mb-2">
+                <div class="flex items-center gap-3">
+                  <div class="w-9 h-9 rounded-full bg-cranberry-700 text-white font-bold flex items-center justify-center text-sm">CL</div>
+                  <div>
+                    <p class="text-sm font-bold text-forest-900">@ClaraLovesTea <span class="ml-1.5 text-xs px-2 py-0.5 rounded-full bg-gold-100 text-gold-600 font-semibold">Top Advice</span></p>
+                    <p class="text-xs text-gray-500">3 hours ago</p>
+                  </div>
+                </div>
+                <span class="text-xs font-semibold text-gray-500">▲ 142</span>
+              </div>
+              <p class="text-gray-800 text-sm sm:text-base leading-relaxed mt-2">
+                <strong>My top rule:</strong> Never guess sizes or colours! In November, I always ask my family to send me a short <span class="reading-vocab vocab-highlight">wish list</span> with three or four ideas. That way, the gift is still a surprise, and I know they actually want it. Also, always keep the <span class="reading-vocab vocab-highlight">receipt</span> in an envelope! Two years ago, I bought my husband a wool jumper, and it was way too small. Thankfully, we were able <span class="reading-vocab vocab-highlight">to exchange</span> it for a larger size on December 27th with zero stress.
+              </p>
+            </div>
+
+            <!-- Reply 2 -->
+            <div class="p-5 sm:p-6 hover:bg-cream-100/40 transition">
+              <div class="flex items-center justify-between mb-2">
+                <div class="flex items-center gap-3">
+                  <div class="w-9 h-9 rounded-full bg-forest-600 text-white font-bold flex items-center justify-center text-sm">DM</div>
+                  <div>
+                    <p class="text-sm font-bold text-forest-900">@DanTheBaker <span class="ml-1.5 text-xs px-2 py-0.5 rounded-full bg-forest-100 text-forest-700 font-semibold">Budget Tip</span></p>
+                    <p class="text-xs text-gray-500">2 hours ago</p>
+                  </div>
+                </div>
+                <span class="text-xs font-semibold text-gray-500">▲ 98</span>
+              </div>
+              <p class="text-gray-800 text-sm sm:text-base leading-relaxed mt-2">
+                This year I'm <span class="reading-vocab vocab-highlight">on a tight budget</span> because I just moved into a new flat. My advice is to focus on <span class="reading-vocab vocab-highlight">thoughtful</span> gifts instead of expensive ones. For example, I'm baking homemade gingerbread biscuits and putting them in nice glass jars with a handwritten note. If you prefer buying something, choose a <span class="reading-vocab vocab-highlight">practical</span> item that people use every day—like luxury coffee beans, cosy winter socks, or a good travel mug. Nobody wants more plastic clutter!
+              </p>
+            </div>
+
+            <!-- Reply 3 -->
+            <div class="p-5 sm:p-6 hover:bg-cream-100/40 transition">
+              <div class="flex items-center justify-between mb-2">
+                <div class="flex items-center gap-3">
+                  <div class="w-9 h-9 rounded-full bg-amber-700 text-white font-bold flex items-center justify-center text-sm">SK</div>
+                  <div>
+                    <p class="text-sm font-bold text-forest-900">@SophieK_92 <span class="ml-1.5 text-xs px-2 py-0.5 rounded-full bg-cranberry-100 text-cranberry-700 font-semibold">Funny Fail 😂</span></p>
+                    <p class="text-xs text-gray-500">1 hour ago</p>
+                  </div>
+                </div>
+                <span class="text-xs font-semibold text-gray-500">▲ 215</span>
+              </div>
+              <p class="text-gray-800 text-sm sm:text-base leading-relaxed mt-2">
+                <strong>Confession time!</strong> I am terrible at planning, so I always do <span class="reading-vocab vocab-highlight">last-minute</span> shopping on December 24th. Three years ago, I bought two identical boxes: one had fancy perfume for my mum, and the other had garlic-flavoured dog treats for my sister's puppy! At midnight, I was tired and used the same red <span class="reading-vocab vocab-highlight">wrapping paper</span> for everything. When I started <span class="reading-vocab vocab-highlight">to wrap</span> the boxes, I forgot to put name tags on them. Yes—my mum opened dog biscuits on Christmas morning! We still laugh about it every year.
+              </p>
+            </div>
+
+            <!-- Reply 4 -->
+            <div class="p-5 sm:p-6 hover:bg-cream-100/40 transition">
+              <div class="flex items-center justify-between mb-2">
+                <div class="flex items-center gap-3">
+                  <div class="w-9 h-9 rounded-full bg-slate-700 text-white font-bold flex items-center justify-center text-sm">MJ</div>
+                  <div>
+                    <p class="text-sm font-bold text-forest-900">@MarcusJ <span class="ml-1.5 text-xs px-2 py-0.5 rounded-full bg-cream-200 text-forest-800 font-semibold">Secret Santa Pro</span></p>
+                    <p class="text-xs text-gray-500">35 mins ago</p>
+                  </div>
+                </div>
+                <span class="text-xs font-semibold text-gray-500">▲ 64</span>
+              </div>
+              <p class="text-gray-800 text-sm sm:text-base leading-relaxed mt-2">
+                For colleagues or people who "already have everything", don't overthink it! A <span class="reading-vocab vocab-highlight">gift voucher</span> for a cinema, bookshop, or local café is always a winner. People love choosing their own treat in January after the holidays are over. Just put it inside a festive card so it still feels warm and personal!
+              </p>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STAGE 6: POST-READING -->
+    <section id="stage-6" class="stage-panel hidden space-y-6">
+      <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-cream-200">
+        <span class="text-xs font-bold uppercase tracking-wider text-cranberry-600 bg-cranberry-50 px-3 py-1 rounded-full">Stage 6 • Post-Reading (8–10 mins)</span>
+        <h2 class="font-serif text-2xl sm:text-3xl font-bold text-forest-800 mt-3 mb-2">Comprehension & Reaction</h2>
+        <p class="text-gray-600">Check your understanding of the forum discussion, then share your opinions.</p>
+
+        <!-- Part A: True / False / Doesn't Say -->
+        <div class="mt-6 bg-cream-50 p-5 rounded-2xl border border-cream-200">
+          <h3 class="font-serif text-xl font-bold text-forest-800 mb-1">Task A: True, False, or Doesn't Say?</h3>
+          <p class="text-sm text-gray-600 mb-4">Read the statements below and choose the correct option based on the forum posts.</p>
+
+          <div id="tfQuizContainer" class="space-y-4">
+            <!-- Populated by JS -->
+          </div>
+
+          <div class="mt-5 flex flex-wrap items-center gap-3">
+            <button onclick="checkTFQuiz()" class="px-5 py-2.5 rounded-xl bg-forest-700 hover:bg-forest-800 text-white font-semibold text-sm shadow-sm transition">Check Answers</button>
+            <button onclick="resetTFQuiz()" class="px-4 py-2.5 rounded-xl bg-white hover:bg-cream-100 text-gray-700 border border-cream-300 font-semibold text-sm transition">Reset</button>
+            <span id="tfScoreBadge" class="hidden px-3.5 py-1.5 rounded-full text-sm font-bold"></span>
+          </div>
+        </div>
+
+        <!-- Part B: Discussion Questions -->
+        <div class="mt-6 bg-forest-50 p-5 rounded-2xl border border-forest-200">
+          <h3 class="font-serif text-xl font-bold text-forest-800 mb-3">Task B: Let's Discuss!</h3>
+          <ol class="list-decimal pl-5 space-y-3 text-gray-800 text-sm sm:text-base">
+            <li>Which forum user gives the best advice in your opinion—<strong>Clara, Dan, or Marcus</strong>? Why?</li>
+            <li>Do you agree with Marcus that a <strong>gift voucher</strong> is a good present, or do you think it feels lazy?</li>
+            <li>What would you do if you were <strong>Sophie's mum</strong> and opened dog biscuits on Christmas morning?</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- STAGE 7: SPEAKING (GIFT DILEMMAS) -->
+    <section id="stage-7" class="stage-panel hidden space-y-6">
+      <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-cream-200">
+        <span class="text-xs font-bold uppercase tracking-wider text-cranberry-600 bg-cranberry-50 px-3 py-1 rounded-full">Stage 7 • Speaking Task (10–12 mins)</span>
+        <h2 class="font-serif text-2xl sm:text-3xl font-bold text-forest-800 mt-3 mb-2">Secret Santa & Gift Dilemmas</h2>
+        <p class="text-gray-600">You are helping a friend choose Christmas presents for three tricky people. Read each profile, choose the best gift option (or invent your own!), and explain <strong>why</strong> it is a good choice.</p>
+
+        <div class="teacher-tip mt-4 p-3.5 rounded-xl bg-forest-50 border-l-4 border-forest-600 text-sm text-forest-900">
+          <strong>Methodological Tip:</strong> Encourage the student to use persuasive phrases on the right and recycle target vocabulary (<em>practical, thoughtful, on a tight budget, gift voucher, receipt</em>).
+        </div>
+
+        <!-- Useful Language Box -->
+        <div class="mt-5 p-4 rounded-xl bg-gold-100/70 border border-gold-300">
+          <p class="text-xs font-bold uppercase tracking-wider text-forest-900 mb-2">💬 Useful Phrases for Giving Advice & Reasons</p>
+          <div class="flex flex-wrap gap-2 text-xs sm:text-sm text-forest-900">
+            <span class="px-2.5 py-1 bg-white rounded-lg border border-gold-300">"I think the best option is... because..."</span>
+            <span class="px-2.5 py-1 bg-white rounded-lg border border-gold-300">"On the one hand..., on the other hand..."</span>
+            <span class="px-2.5 py-1 bg-white rounded-lg border border-gold-300">"It's very practical / thoughtful."</span>
+            <span class="px-2.5 py-1 bg-white rounded-lg border border-gold-300">"Since we are on a tight budget..."</span>
+          </div>
+        </div>
+
+        <!-- 3 Dilemma Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5 mt-6" id="dilemmaCardsContainer">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- STAGE 8: WRAP-UP -->
+    <section id="stage-8" class="stage-panel hidden space-y-6">
+      <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-cream-200">
+        <span class="text-xs font-bold uppercase tracking-wider text-cranberry-600 bg-cranberry-50 px-3 py-1 rounded-full">Stage 8 • Wrap-Up (4–5 mins)</span>
+        <h2 class="font-serif text-2xl sm:text-3xl font-bold text-forest-800 mt-3 mb-2">Lesson Recap & Lightning Round</h2>
+        <p class="text-gray-600">Let’s review what you learned today with a quick 60-second memory game and a self-reflection check.</p>
+
+        <!-- Lightning Round Card -->
+        <div class="mt-6 bg-gradient-to-r from-forest-800 to-forest-700 text-cream-50 p-6 rounded-2xl shadow-md">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <span class="text-xs font-bold uppercase tracking-wider text-gold-300">⚡ 1-Minute Lightning Round</span>
+            <span id="lightningProgress" class="text-xs bg-forest-900/70 px-3 py-1 rounded-full">Clue 1 of 5</span>
+          </div>
+          <p class="text-sm text-cream-200">Read the clue and say the target word/phrase out loud before revealing the answer!</p>
+          
+          <div class="mt-4 p-5 rounded-xl bg-white/10 border border-white/15">
+            <p id="lightningClue" class="font-serif text-xl font-semibold text-white">1. You get this paper in a shop when you pay. You need it if you want to return something.</p>
+            <div id="lightningAnswerBox" class="hidden mt-3 pt-3 border-t border-white/20">
+              <span class="text-gold-300 font-bold text-lg" id="lightningAnswer">a receipt</span>
+            </div>
+          </div>
+
+          <div class="mt-4 flex flex-wrap gap-3">
+            <button onclick="revealLightningAnswer()" class="px-4 py-2 rounded-xl bg-gold-500 hover:bg-gold-600 text-forest-950 font-bold text-sm transition">Reveal Word</button>
+            <button onclick="nextLightningClue()" class="px-4 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-white font-semibold text-sm transition">Next Clue &rarr;</button>
+          </div>
+        </div>
+
+        <!-- Can-Do Self Reflection -->
+        <div class="mt-6 bg-cream-50 p-5 rounded-2xl border border-cream-200">
+          <h3 class="font-serif text-xl font-bold text-forest-800 mb-3">Self-Reflection: Tick what you can do now!</h3>
+          <div class="space-y-2.5 text-sm sm:text-base">
+            <label class="flex items-center gap-3 p-3 rounded-xl bg-white border border-cream-200 cursor-pointer hover:border-forest-600 transition">
+              <input type="checkbox" class="w-5 h-5 accent-forest-700 rounded">
+              <span>I can understand and use <strong>10 new words and phrases</strong> about buying Christmas presents.</span>
+            </label>
+            <label class="flex items-center gap-3 p-3 rounded-xl bg-white border border-cream-200 cursor-pointer hover:border-forest-600 transition">
+              <input type="checkbox" class="w-5 h-5 accent-forest-700 rounded">
+              <span>I can read an informal online forum discussion and understand advice and funny stories.</span>
+            </label>
+            <label class="flex items-center gap-3 p-3 rounded-xl bg-white border border-cream-200 cursor-pointer hover:border-forest-600 transition">
+              <input type="checkbox" class="w-5 h-5 accent-forest-700 rounded">
+              <span>I can recommend a Christmas gift and explain why it is <em>thoughtful</em>, <em>practical</em>, or good for a <em>tight budget</em>.</span>
+            </label>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STAGE 9: HOMEWORK -->
+    <section id="stage-9" class="stage-panel hidden space-y-6">
+      <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-cream-200">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
+          <span class="text-xs font-bold uppercase tracking-wider text-cranberry-600 bg-cranberry-50 px-3 py-1 rounded-full">Stage 9 • Homework</span>
+          <button onclick="copyHomeworkText()" id="copyHwBtn" class="px-4 py-2 rounded-xl bg-forest-700 hover:bg-forest-800 text-white font-semibold text-xs sm:text-sm shadow-sm transition flex items-center gap-2">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3"/></svg>
+            <span id="copyHwLabel">Copy Homework for Chat</span>
+          </button>
+        </div>
+
+        <h2 class="font-serif text-2xl sm:text-3xl font-bold text-forest-800 mb-2">Post-Lesson Practice</h2>
+        <p class="text-gray-600">Complete these two short, practical tasks before our next lesson to lock the new vocabulary into your active memory.</p>
+
+        <div id="homeworkContentBox" class="mt-6 grid grid-cols-1 md:grid-cols-2 gap-5">
+          <!-- Task 1: Writing -->
+          <div class="p-5 rounded-2xl bg-cream-50 border-2 border-cream-200 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center gap-2 text-cranberry-700 font-bold text-sm mb-2">
+                <span>✍️ Task 1: Write a Forum Reply (60–80 words)</span>
+              </div>
+              <p class="text-sm text-gray-700 leading-relaxed">
+                Imagine you are replying to <strong>@WinterPlanner</strong> on <em>FestiveThread</em>. Write your own comment sharing:
+              </p>
+              <ul class="list-disc pl-5 text-sm text-gray-700 mt-2 space-y-1">
+                <li>Your #1 tip for buying good Christmas or New Year presents.</li>
+                <li>A short memory about a great gift you gave—or a funny gift mistake!</li>
+                <li>Use at least <strong>6 target words/phrases</strong> from today's lesson.</li>
+              </ul>
+            </div>
+            <div class="mt-4 p-3 rounded-xl bg-white border border-cream-200 text-xs text-gray-600">
+              <strong>Word Bank:</strong> wish list, gift voucher, receipt, wrapping paper, on a tight budget, thoughtful, practical, last-minute, to exchange, to wrap.
+            </div>
+          </div>
+
+          <!-- Task 2: Speaking / Real-life -->
+          <div class="p-5 rounded-2xl bg-forest-50 border-2 border-forest-200 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center gap-2 text-forest-800 font-bold text-sm mb-2">
+                <span>🎙️ Task 2: 1-Minute Voice Note</span>
+              </div>
+              <p class="text-sm text-gray-700 leading-relaxed">
+                Record a short voice message (60–90 seconds) in our chat about your <strong>real holiday shopping plan</strong> this year:
+              </p>
+              <ul class="list-disc pl-5 text-sm text-gray-700 mt-2 space-y-1">
+                <li>Who are you buying gifts for this winter?</li>
+                <li>Are you on a tight budget or planning something special?</li>
+                <li>Do you already know what to buy, or are you waiting for their wish list?</li>
+              </ul>
+            </div>
+            <div class="mt-4 p-3 rounded-xl bg-white border border-forest-200 text-xs text-forest-800">
+              <strong>Tip:</strong> Don't read from a script—just look at a few bullet points and speak naturally!
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bottom Stage Navigation Controls -->
+    <div class="mt-6 flex items-center justify-between pt-4 border-t border-cream-200">
+      <button id="prevStageBtn" onclick="changeStage(-1)" class="px-4 py-2.5 rounded-xl bg-white hover:bg-cream-100 text-forest-800 border border-cream-300 font-semibold text-sm shadow-sm transition disabled:opacity-40 disabled:cursor-not-allowed">
+        &larr; Previous Stage
+      </button>
+      <span id="bottomStageIndicator" class="text-xs sm:text-sm font-semibold text-gray-500">Stage 1 of 9: Warm-up</span>
+      <button id="nextStageBtn" onclick="changeStage(1)" class="px-5 py-2.5 rounded-xl bg-forest-700 hover:bg-forest-800 text-white font-semibold text-sm shadow-sm transition disabled:opacity-40 disabled:cursor-not-allowed">
+        Next Stage &rarr;
+      </button>
+    </div>
+
+  </main>
+
+  <!-- Vocabulary Detail Modal (for clicking words in Dialogues) -->
+  <div id="vocabModal" class="hidden fixed inset-0 bg-black/50 backdrop-blur-xs z-50 flex items-center justify-center p-4" onclick="closeVocabModal(event)">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl border-2 border-gold-500" onclick="event.stopPropagation()">
+      <div class="flex justify-between items-start">
+        <div>
+          <span id="modalPos" class="text-xs font-bold uppercase tracking-wider text-cranberry-600 bg-cranberry-50 px-2.5 py-0.5 rounded-full">noun</span>
+          <h3 id="modalTerm" class="font-serif text-2xl font-bold text-forest-900 mt-1">wish list</h3>
+          <p id="modalPron" class="text-xs text-gray-500 font-mono mt-0.5">/ˈwɪʃ ˌlɪst/</p>
+        </div>
+        <button onclick="document.getElementById('vocabModal').classList.add('hidden')" class="text-gray-400 hover:text-gray-700 text-xl font-bold px-2">&times;</button>
+      </div>
+      <div class="mt-4 space-y-3 text-sm">
+        <div class="p-3 rounded-xl bg-cream-50 border border-cream-200">
+          <p class="font-semibold text-forest-800">Meaning (A2):</p>
+          <p id="modalDef" class="text-gray-700 mt-0.5"></p>
+        </div>
+        <div class="p-3 rounded-xl bg-forest-50 border border-forest-100">
+          <p class="font-semibold text-forest-800">Example:</p>
+          <p id="modalEx" class="text-gray-700 italic mt-0.5"></p>
+        </div>
+        <div class="text-xs text-gray-500 flex justify-between pt-1">
+          <span>🇺🇦 UA gloss: <strong id="modalUa" class="text-gray-700"></strong></span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hidden textarea for safe clipboard fallback -->
+  <textarea id="clipboardBuffer" class="sr-only" aria-hidden="true"></textarea>
+
+  <script>
+    // ==========================================
+    // 1. LESSON DATA & STATE
+    // ==========================================
+    const stages = [
+      { id: 1, short: "1. Warm-up", title: "Warm-up" },
+      { id: 2, short: "2. Lead-in", title: "Lead-in" },
+      { id: 3, short: "3. Vocabulary", title: "Vocabulary & Practice" },
+      { id: 4, short: "4. Pre-Reading", title: "Pre-Reading" },
+      { id: 5, short: "5. Reading", title: "Reading: Forum" },
+      { id: 6, short: "6. Post-Reading", title: "Post-Reading" },
+      { id: 7, short: "7. Speaking", title: "Speaking Dilemmas" },
+      { id: 8, short: "8. Wrap-up", title: "Wrap-up" },
+      { id: 9, short: "9. Homework", title: "Homework" }
+    ];
+
+    let currentStage = 1;
+    let teacherNotesVisible = true;
+    let vocabHighlightOn = true;
+
+    // 10 Target Vocabulary Items
+    const vocabList = [
+      {
+        term: "a wish list",
+        pos: "noun",
+        pron: "/ˈwɪʃ ˌlɪst/",
+        def: "A list of things that someone wants to receive as presents.",
+        example: "Children often write a Christmas wish list for Santa.",
+        ua: "список бажань / бажаних подарунків"
+      },
+      {
+        term: "a gift voucher",
+        pos: "noun",
+        pron: "/ˈɡɪft ˌvaʊtʃə/",
+        def: "A card or paper worth a certain amount of money that you can spend in a specific shop (also: gift card).",
+        example: "I didn't know which book she wanted, so I bought her a £30 bookshop gift voucher.",
+        ua: "подарунковий сертифікат"
+      },
+      {
+        term: "a receipt",
+        pos: "noun",
+        pron: "/rɪˈsiːt/ (silent 'p')",
+        def: "A piece of paper that shows you paid for something in a shop.",
+        example: "Keep the receipt in case the jumper doesn't fit.",
+        ua: "чек (про оплату)"
+      },
+      {
+        term: "wrapping paper",
+        pos: "noun (uncountable)",
+        pron: "/ˈræpɪŋ ˌpeɪpə/",
+        def: "Colourful, decorative paper used to cover presents.",
+        example: "I bought gold wrapping paper with little stars on it.",
+        ua: "обгортковий папір"
+      },
+      {
+        term: "on a tight budget",
+        pos: "phrase",
+        pron: "/ɒn ə taɪt ˈbʌdʒɪt/",
+        def: "Having only a small amount of money to spend.",
+        example: "We are on a tight budget this winter, so we agreed on a $20 limit for gifts.",
+        ua: "з обмеженим бюджетом"
+      },
+      {
+        term: "thoughtful",
+        pos: "adjective",
+        pron: "/ˈθɔːtfəl/",
+        def: "Showing that you really care about someone and thought carefully about what they like.",
+        example: "Framing our favourite holiday photo was such a thoughtful present!",
+        ua: "уважний, душевний, продуманий"
+      },
+      {
+        term: "practical",
+        pos: "adjective",
+        pron: "/ˈpræktɪkəl/",
+        def: "Useful in everyday life rather than just decorative.",
+        example: "My dad prefers practical presents like warm gloves or good tools.",
+        ua: "практичний, корисний"
+      },
+      {
+        term: "last-minute",
+        pos: "adjective",
+        pron: "/ˌlɑːst ˈmɪnɪt/",
+        def: "Done at the very latest possible time before an event.",
+        example: "The shopping centre is always crazy with last-minute shoppers on December 24th.",
+        ua: "в останню хвилину"
+      },
+      {
+        term: "to exchange",
+        pos: "verb",
+        pron: "/ɪksˈtʃeɪndʒ/",
+        def: "To take something back to a shop and swap it for a different size, colour, or item.",
+        example: "Can I exchange these boots for a size 40 after Christmas?",
+        ua: "обміняти (товар)"
+      },
+      {
+        term: "to wrap",
+        pos: "verb",
+        pron: "/ræp/ (silent 'w')",
+        def: "To cover a present neatly in paper before giving it to someone.",
+        example: "I usually wrap all the presents on Christmas Eve while watching a movie.",
+        ua: "загортати / пакувати (подарунок)"
+      }
+    ];
+
+    // Controlled Practice Sentences (10 items -> 1 per target word)
+    const controlledQuestions = [
+      { before: "1. My mum loves cooking, so I bought her a very ", answer: "practical", after: " gift: a high-quality chef's knife." },
+      { before: "2. Always ask the cashier for ", answer: "a receipt", after: " when you buy clothes as a gift." },
+      { before: "3. Since we are ", answer: "on a tight budget", after: " this month, we are making homemade treats instead of buying expensive gadgets." },
+      { before: "4. I ran out of ", answer: "wrapping paper", after: ", so I had to use a brown paper bag and a red ribbon!" },
+      { before: "5. Don't worry if the shirt is too big—you can easily ", answer: "to exchange", after: " it at any store in January.", displayAnswer: "exchange" },
+      { before: "6. Writing a personal letter and making a photo album is a really ", answer: "thoughtful", after: " idea." },
+      { before: "7. My kids already wrote ", answer: "a wish list", after: " with ten different toys on it!" },
+      { before: "8. He hates shopping early, so he always buys ", answer: "last-minute", after: " presents at the airport or train station." },
+      { before: "9. If you don't know what your colleague likes, ", answer: "a gift voucher", after: " for a local cinema is a safe choice." },
+      { before: "10. Could you help me ", answer: "to wrap", after: " this huge box? It's too big for me to do alone!", displayAnswer: "wrap" }
+    ];
+
+    // Semi-Controlled Prompts (10 items)
+    const semiControlledItems = [
+      { stem: "If I am <strong>on a tight budget</strong>, I usually buy...", sample: "...chocolates, a nice candle, or a book for my friends." },
+      { stem: "The most <strong>practical</strong> present I have ever received was...", sample: "...a warm winter coat / a power bank that I use every day." },
+      { stem: "A really <strong>thoughtful</strong> gift doesn't need to be expensive; for example, you can...", sample: "...print a nice photo together or bake their favourite cake." },
+      { stem: "On my personal <strong>wish list</strong> this winter, I would put...", sample: "...noise-cancelling headphones and a cosy blanket." },
+      { stem: "I think <strong>a gift voucher</strong> is the best present for...", sample: "...my boss or a teenager who likes to choose their own clothes." },
+      { stem: "When I do <strong>last-minute</strong> shopping, I feel...", sample: "...very stressed because the queues are long and the best things are sold out!" },
+      { stem: "I once had <strong>to exchange</strong> a present because...", sample: "...my aunt bought me shoes in the wrong size." },
+      { stem: "I always keep <strong>a receipt</strong> when I buy...", sample: "...electronics, clothes, or shoes for someone else." },
+      { stem: "When I <strong>wrap</strong> presents, I usually...", sample: "...listen to Christmas music and drink hot chocolate." },
+      { stem: "My favourite kind of <strong>wrapping paper</strong> is...", sample: "...simple brown craft paper with a red ribbon." }
+    ];
+
+    // Post-Reading True / False / Doesn't Say
+    const tfQuestions = [
+      {
+        statement: "1. Clara asks her family for a wish list in December.",
+        answer: "False",
+        explanation: "False — She asks them in November so she can plan ahead."
+      },
+      {
+        statement: "2. Clara was able to exchange her husband's jumper because she kept the receipt.",
+        answer: "True",
+        explanation: "True — She kept the receipt in an envelope and exchanged it on December 27th."
+      },
+      {
+        statement: "3. Dan is on a tight budget because he lost his job.",
+        answer: "False",
+        explanation: "False — He is on a tight budget because he just moved into a new flat."
+      },
+      {
+        statement: "4. Sophie's sister has a golden retriever puppy.",
+        answer: "Doesn't Say",
+        explanation: "Doesn't Say — Sophie mentions her sister's puppy, but doesn't mention the breed."
+      },
+      {
+        statement: "5. Sophie mixed up the presents because she forgot to put name tags on the wrapping paper.",
+        answer: "True",
+        explanation: "True — She used the same red wrapping paper and forgot the tags."
+      },
+      {
+        statement: "6. Marcus thinks gift vouchers are boring and impersonal.",
+        answer: "False",
+        explanation: "False — He says they are 'always a winner' if you put them inside a festive card."
+      }
+    ];
+
+    // Speaking Dilemmas (Stage 7)
+    const speakingDilemmas = [
+      {
+        badge: "Dilemma 1 • Colleague",
+        title: "Alex (Secret Santa at Work)",
+        budget: "Budget: €15 (Tight budget!)",
+        bio: "You only started this job 3 weeks ago. You know Alex drinks lots of coffee and commutes by train every morning.",
+        options: [
+          "A €15 coffee shop gift voucher + a funny festive card",
+          "An insulated travel mug in forest green",
+          "A novelty Christmas tie with flashing lights"
+        ]
+      },
+      {
+        badge: "Dilemma 2 • Family",
+        title: "Your Dad / Uncle",
+        budget: "Budget: €50",
+        bio: "Whenever you ask what he wants, he says: 'Nothing, I already have everything!' He hates clutter and loves hiking.",
+        options: [
+          "High-quality merino wool hiking socks (practical!)",
+          "A framed photo from your last family trip (thoughtful!)",
+          "A decorative statue for his living room shelf"
+        ]
+      },
+      {
+        badge: "Dilemma 3 • Close Friend",
+        title: "Emma (Your Best Friend)",
+        budget: "Budget: €40",
+        bio: "Emma has been working super hard all year and feels exhausted. She loves reading and relaxing at home.",
+        options: [
+          "A bookshop gift voucher + luxury hot chocolate",
+          "A cosy blanket wrapped in festive wrapping paper",
+          "A gym membership for January"
+        ]
+      }
+    ];
+
+    // Lightning Round Clues (Stage 8)
+    const lightningClues = [
+      { clue: "1. You get this paper in a shop when you pay. You need it if you want to return something.", answer: "a receipt" },
+      { clue: "2. An adjective for a gift that is useful in everyday life (like warm socks or a mug).", answer: "practical" },
+      { clue: "3. A phrase meaning you only have a small amount of money to spend.", answer: "on a tight budget" },
+      { clue: "4. A verb meaning to cover a present neatly in decorative paper.", answer: "to wrap" },
+      { clue: "5. A card with money on it that lets the person choose their own gift in a shop.", answer: "a gift voucher (or gift card)" }
+    ];
+    let currentLightningIdx = 0;
+
+    // ==========================================
+    // 2. INITIALIZATION & NAVIGATION
+    // ==========================================
+    function initLesson() {
+      renderNavBar();
+      renderVocabCards();
+      renderControlledQuiz();
+      renderSemiControlled();
+      renderFreerChecklist();
+      renderTFQuiz();
+      renderDilemmas();
+      updateStageUI();
+    }
+
+    function renderNavBar() {
+      const container = document.getElementById('stageNavContainer');
+      container.innerHTML = stages.map(s => `
+        <button onclick="goToStage(${s.id})" id="nav-btn-${s.id}"
+          class="px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition flex items-center gap-1.5">
+          ${s.short}
+        </button>
+      `).join('');
+    }
+
+    function goToStage(stageNum) {
+      currentStage = stageNum;
+      updateStageUI();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function changeStage(delta) {
+      const target = currentStage + delta;
+      if (target >= 1 && target <= stages.length) {
+        goToStage(target);
+      }
+    }
+
+    function updateStageUI() {
+      // Show active panel, hide others
+      stages.forEach(s => {
+        const panel = document.getElementById(`stage-${s.id}`);
+        const navBtn = document.getElementById(`nav-btn-${s.id}`);
+        if (s.id === currentStage) {
+          panel.classList.remove('hidden');
+          navBtn.className = "px-3 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap transition bg-gold-500 text-forest-950 shadow-sm";
+        } else {
+          panel.classList.add('hidden');
+          navBtn.className = "px-3 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap transition text-cream-200 hover:bg-forest-800 hover:text-white";
+        }
+      });
+
+      // Update counters & prev/next buttons
+      const stageObj = stages.find(s => s.id === currentStage);
+      document.getElementById('headerStageCounter').textContent = `${currentStage} / ${stages.length}`;
+      document.getElementById('bottomStageIndicator').textContent = `Stage ${currentStage} of ${stages.length}: ${stageObj.title}`;
+      document.getElementById('prevStageBtn').disabled = currentStage === 1;
+      document.getElementById('nextStageBtn').disabled = currentStage === stages.length;
+    }
+
+    function toggleTeacherNotes() {
+      teacherNotesVisible = !teacherNotesVisible;
+      const tips = document.querySelectorAll('.teacher-tip');
+      tips.forEach(tip => {
+        tip.classList.toggle('hidden', !teacherNotesVisible);
+      });
+      document.getElementById('teacherNotesLabel').textContent = teacherNotesVisible ? "Teacher Tips: ON" : "Teacher Tips: OFF";
+    }
+
+    // ==========================================
+    // 3. STAGE 2: LEAD-IN INTERACTION
+    // ==========================================
+    const leadInData = {
+      partner: {
+        emoji: "❤️",
+        title: "Shopping for a Partner or Spouse",
+        text: "So many adults agree! You want the present to feel romantic and thoughtful, not boring—especially when you already live together and share everything.",
+        question: "Discussion: Do you prefer giving your partner a surprise, or do you ask directly what they want?"
+      },
+      parents: {
+        emoji: "🏡",
+        title: "Shopping for Parents or In-laws",
+        text: "The classic parent answer: 'Don't buy me anything, I have everything I need!' It takes real creativity to find something useful they will actually enjoy.",
+        question: "Discussion: Do your parents prefer practical gifts or experiences (like theatre tickets or dinner)?"
+      },
+      boss: {
+        emoji: "💼",
+        title: "Shopping for a Boss or Colleagues",
+        text: "Workplace gifts are tricky! You want to be polite and friendly without spending too much money or choosing something overly personal.",
+        question: "Discussion: What is a 'safe' gift for a colleague in your country?"
+      },
+      friends: {
+        emoji: "🥂",
+        title: "Shopping for Close Friends",
+        text: "You know your friends well, which means expectations are high! Plus, if you have a big friend group, your budget can disappear very fast.",
+        question: "Discussion: Do you and your friends ever set a price limit for presents?"
+      },
+      santa: {
+        emoji: "🎅",
+        title: "Secret Santa (Random Draw!)",
+        text: "Drawing the name of someone you barely know—with a strict €10 or €15 limit—is the ultimate holiday puzzle!",
+        question: "Discussion: Have you ever played Secret Santa at work or with friends? What did you give or get?"
+      }
+    };
+
+    function selectLeadIn(key) {
+      document.querySelectorAll('.leadin-btn').forEach(btn => {
+        if (btn.dataset.choice === key) {
+          btn.classList.add('border-forest-700', 'bg-forest-50', 'ring-2', 'ring-forest-600/30');
+          btn.classList.remove('border-cream-200', 'bg-cream-50');
+        } else {
+          btn.classList.remove('border-forest-700', 'bg-forest-50', 'ring-2', 'ring-forest-600/30');
+          btn.classList.add('border-cream-200', 'bg-cream-50');
+        }
+      });
+
+      const info = leadInData[key];
+      document.getElementById('leadInEmoji').textContent = info.emoji;
+      document.getElementById('leadInTitle').textContent = info.title;
+      document.getElementById('leadInText').textContent = info.text;
+      document.getElementById('leadInQuestion').textContent = info.question;
+      document.getElementById('leadInFeedback').classList.remove('hidden');
+    }
+
+    // ==========================================
+    // 4. STAGE 3: VOCABULARY & PRACTICE
+    // ==========================================
+    function switchVocabTab(tabName) {
+      const tabs = ['context', 'controlled', 'semicontrolled', 'freer'];
+      tabs.forEach(t => {
+        const panel = document.getElementById(`vocab-panel-${t}`);
+        const btn = document.getElementById(`vtab-${t}`);
+        if (t === tabName) {
+          panel.classList.remove('hidden');
+          btn.className = "vocab-subtab px-4 py-2 rounded-xl text-sm font-semibold bg-forest-700 text-white shadow-sm";
+        } else {
+          panel.classList.add('hidden');
+          btn.className = "vocab-subtab px-4 py-2 rounded-xl text-sm font-semibold bg-cream-100 text-forest-800 hover:bg-cream-200";
+        }
+      });
+    }
+
+    function renderVocabCards() {
+      const grid = document.getElementById('vocabCardsGrid');
+      grid.innerHTML = vocabList.map((item, idx) => `
+        <div onclick="showVocabModal(${idx})" class="p-4 rounded-xl bg-white border border-cream-200 hover:border-forest-600 hover:shadow-sm transition cursor-pointer flex items-center justify-between gap-3">
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="font-bold text-forest-900 text-base">${idx + 1}. ${item.term}</span>
+              <span class="text-xs px-2 py-0.5 rounded bg-cream-100 text-gray-600">${item.pos}</span>
+            </div>
+            <p class="text-xs text-gray-500 mt-1 line-clamp-1">${item.def}</p>
+          </div>
+          <span class="text-xs font-semibold text-cranberry-600 shrink-0">Details &rarr;</span>
+        </div>
+      `).join('');
+    }
+
+    function showVocabModal(idx) {
+      const item = vocabList[idx];
+      document.getElementById('modalPos').textContent = item.pos;
+      document.getElementById('modalTerm').textContent = item.term;
+      document.getElementById('modalPron').textContent = item.pron;
+      document.getElementById('modalDef').textContent = item.def;
+      document.getElementById('modalEx').textContent = `"${item.example}"`;
+      document.getElementById('modalUa').textContent = item.ua;
+      document.getElementById('vocabModal').classList.remove('hidden');
+    }
+
+    function closeVocabModal(e) {
+      if (e.target.id === 'vocabModal') {
+        document.getElementById('vocabModal').classList.add('hidden');
+      }
+    }
+
+    // Controlled Practice (Dropdown Gap-Fill)
+    function renderControlledQuiz() {
+      const container = document.getElementById('controlledQuizContainer');
+      const optionsHtml = vocabList.map(v => {
+        const label = v.term.startsWith('to ') ? v.term.replace('to ', '') : v.term;
+        return `<option value="${v.term}">${label}</option>`;
+      }).join('');
+
+      container.innerHTML = controlledQuestions.map((q, i) => `
+        <div id="cq-row-${i}" class="p-3.5 rounded-xl bg-white border border-cream-200 text-sm sm:text-base leading-relaxed transition">
+          <span>${q.before}</span>
+          <select id="cq-select-${i}" class="mx-1 px-2.5 py-1 rounded-lg border-2 border-cream-300 bg-cream-50 font-semibold text-forest-900 focus:outline-none focus:border-forest-600">
+            <option value="">— choose —</option>
+            ${optionsHtml}
+          </select>
+          <span>${q.after}</span>
+          <span id="cq-icon-${i}" class="ml-2 font-bold"></span>
+        </div>
+      `).join('');
+    }
+
+    function checkControlledQuiz() {
+      let score = 0;
+      controlledQuestions.forEach((q, i) => {
+        const sel = document.getElementById(`cq-select-${i}`);
+        const row = document.getElementById(`cq-row-${i}`);
+        const icon = document.getElementById(`cq-icon-${i}`);
+        if (sel.value === q.answer) {
+          score++;
+          row.classList.remove('border-cream-200', 'border-cranberry-600', 'bg-cranberry-50');
+          row.classList.add('border-forest-600', 'bg-forest-50');
+          icon.textContent = "✓";
+          icon.className = "ml-2 font-bold text-forest-700";
+        } else {
+          row.classList.remove('border-cream-200', 'border-forest-600', 'bg-forest-50');
+          row.classList.add('border-cranberry-600', 'bg-cranberry-50');
+          icon.textContent = "✗";
+          icon.className = "ml-2 font-bold text-cranberry-600";
+        }
+      });
+
+      const badge = document.getElementById('controlledScoreBadge');
+      badge.classList.remove('hidden');
+      badge.textContent = `Score: ${score} / ${controlledQuestions.length}`;
+      badge.className = score === controlledQuestions.length
+        ? "px-3.5 py-1.5 rounded-full text-sm font-bold bg-forest-100 text-forest-800"
+        : "px-3.5 py-1.5 rounded-full text-sm font-bold bg-gold-100 text-forest-900";
+    }
+
+    function resetControlledQuiz() {
+      controlledQuestions.forEach((_, i) => {
+        document.getElementById(`cq-select-${i}`).value = "";
+        const row = document.getElementById(`cq-row-${i}`);
+        row.className = "p-3.5 rounded-xl bg-white border border-cream-200 text-sm sm:text-base leading-relaxed transition";
+        document.getElementById(`cq-icon-${i}`).textContent = "";
+      });
+      document.getElementById('controlledScoreBadge').classList.add('hidden');
+    }
+
+    // Semi-Controlled Practice
+    function renderSemiControlled() {
+      const container = document.getElementById('semiControlledContainer');
+      container.innerHTML = semiControlledItems.map((item, i) => `
+        <div class="p-4 rounded-xl bg-white border border-cream-200 space-y-2">
+          <p class="text-sm sm:text-base text-forest-900">${i + 1}. ${item.stem}</p>
+          <div class="flex flex-col sm:flex-row gap-2">
+            <input type="text" placeholder="Type your personal ending here (or discuss aloud)..."
+              class="flex-grow px-3 py-2 rounded-lg border border-cream-300 text-sm focus:outline-none focus:border-forest-600 bg-cream-50/50">
+            <button onclick="document.getElementById('semi-sample-${i}').classList.toggle('hidden')"
+              class="px-3 py-1.5 rounded-lg bg-cream-100 hover:bg-cream-200 text-forest-800 text-xs font-semibold shrink-0 transition">
+              Show Example
+            </button>
+          </div>
+          <p id="semi-sample-${i}" class="hidden text-xs text-forest-700 bg-forest-50 px-3 py-2 rounded-lg">
+            <strong>Sample ending:</strong> ${item.sample}
+          </p>
+        </div>
+      `).join('');
+    }
+
+    // Freer Practice Checklist
+    function renderFreerChecklist() {
+      const container = document.getElementById('freerChecklist');
+      container.innerHTML = vocabList.map((v, i) => `
+        <button onclick="toggleFreerWord(this)" data-used="false"
+          class="px-2.5 py-2 rounded-lg text-xs font-semibold bg-forest-950/70 border border-forest-600 text-cream-100 hover:border-gold-300 transition text-left flex items-center gap-1.5">
+          <span class="check-dot">○</span>
+          <span class="truncate">${v.term}</span>
+        </button>
+      `).join('');
+    }
+
+    function toggleFreerWord(btn) {
+      const isUsed = btn.dataset.used === "true";
+      if (!isUsed) {
+        btn.dataset.used = "true";
+        btn.classList.remove('bg-forest-950/70', 'border-forest-600', 'text-cream-100');
+        btn.classList.add('bg-gold-500', 'border-gold-300', 'text-forest-950');
+        btn.querySelector('.check-dot').textContent = "✓";
+      } else {
+        btn.dataset.used = "false";
+        btn.classList.add('bg-forest-950/70', 'border-forest-600', 'text-cream-100');
+        btn.classList.remove('bg-gold-500', 'border-gold-300', 'text-forest-950');
+        btn.querySelector('.check-dot').textContent = "○";
+      }
+      const totalUsed = document.querySelectorAll('#freerChecklist button[data-used="true"]').length;
+      document.getElementById('freerCounter').textContent = `${totalUsed} / 10 used`;
+    }
+
+    // ==========================================
+    // 5. STAGE 4 & 5: PRE-READING & READING
+    // ==========================================
+    function togglePrediction(btn) {
+      const box = btn.querySelector('.check-box');
+      const active = btn.classList.contains('border-forest-700');
+      if (!active) {
+        btn.classList.add('border-forest-700', 'bg-forest-50');
+        btn.classList.remove('border-cream-200', 'bg-cream-50');
+        box.textContent = "✓";
+        box.classList.add('bg-forest-700', 'text-white', 'border-forest-700');
+      } else {
+        btn.classList.remove('border-forest-700', 'bg-forest-50');
+        btn.classList.add('border-cream-200', 'bg-cream-50');
+        box.textContent = "";
+        box.classList.remove('bg-forest-700', 'text-white', 'border-forest-700');
+      }
+    }
+
+    function toggleVocabHighlights() {
+      vocabHighlightOn = !vocabHighlightOn;
+      document.querySelectorAll('.reading-vocab').forEach(el => {
+        if (vocabHighlightOn) {
+          el.classList.add('vocab-highlight');
+          el.classList.remove('vocab-plain');
+        } else {
+          el.classList.remove('vocab-highlight');
+          el.classList.add('vocab-plain');
+        }
+      });
+      document.getElementById('highlightBtnText').textContent = vocabHighlightOn
+        ? "Highlight Target Vocabulary: ON"
+        : "Highlight Target Vocabulary: OFF";
+    }
+
+    // ==========================================
+    // 6. STAGE 6: POST-READING T/F/DS
+    // ==========================================
+    function renderTFQuiz() {
+      const container = document.getElementById('tfQuizContainer');
+      const choices = ["True", "False", "Doesn't Say"];
+      container.innerHTML = tfQuestions.map((q, i) => `
+        <div id="tf-card-${i}" class="p-4 rounded-xl bg-white border border-cream-200">
+          <p class="font-medium text-forest-900 text-sm sm:text-base mb-2.5">${q.statement}</p>
+          <div class="flex flex-wrap gap-2">
+            ${choices.map(c => `
+              <label class="cursor-pointer">
+                <input type="radio" name="tf-${i}" value="${c}" class="peer sr-only">
+                <span class="inline-block px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold border border-cream-300 bg-cream-50 text-gray-700 peer-checked:bg-forest-700 peer-checked:text-white peer-checked:border-forest-700 transition">
+                  ${c}
+                </span>
+              </label>
+            `).join('')}
+          </div>
+          <p id="tf-exp-${i}" class="hidden mt-2.5 text-xs font-semibold px-3 py-1.5 rounded-lg"></p>
+        </div>
+      `).join('');
+    }
+
+    function checkTFQuiz() {
+      let score = 0;
+      tfQuestions.forEach((q, i) => {
+        const selected = document.querySelector(`input[name="tf-${i}"]:checked`);
+        const exp = document.getElementById(`tf-exp-${i}`);
+        exp.classList.remove('hidden');
+        if (selected && selected.value === q.answer) {
+          score++;
+          exp.textContent = `✓ Correct! ${q.explanation}`;
+          exp.className = "mt-2.5 text-xs font-semibold px-3 py-1.5 rounded-lg bg-forest-100 text-forest-800";
+        } else {
+          exp.textContent = `✗ Not quite. ${q.explanation}`;
+          exp.className = "mt-2.5 text-xs font-semibold px-3 py-1.5 rounded-lg bg-cranberry-100 text-cranberry-800";
+        }
+      });
+
+      const badge = document.getElementById('tfScoreBadge');
+      badge.classList.remove('hidden');
+      badge.textContent = `Score: ${score} / ${tfQuestions.length}`;
+      badge.className = score === tfQuestions.length
+        ? "px-3.5 py-1.5 rounded-full text-sm font-bold bg-forest-100 text-forest-800"
+        : "px-3.5 py-1.5 rounded-full text-sm font-bold bg-gold-100 text-forest-900";
+    }
+
+    function resetTFQuiz() {
+      tfQuestions.forEach((_, i) => {
+        const radios = document.querySelectorAll(`input[name="tf-${i}"]`);
+        radios.forEach(r => r.checked = false);
+        document.getElementById(`tf-exp-${i}`).classList.add('hidden');
+      });
+      document.getElementById('tfScoreBadge').classList.add('hidden');
+    }
+
+    // ==========================================
+    // 7. STAGE 7: SPEAKING DILEMMAS
+    // ==========================================
+    function renderDilemmas() {
+      const container = document.getElementById('dilemmaCardsContainer');
+      container.innerHTML = speakingDilemmas.map((d, dIdx) => `
+        <div class="rounded-2xl border-2 border-cream-200 bg-cream-50 p-5 flex flex-col justify-between shadow-sm">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-cranberry-600">${d.badge}</span>
+            <h3 class="font-serif text-xl font-bold text-forest-900 mt-1">${d.title}</h3>
+            <span class="inline-block mt-1.5 text-xs font-semibold px-2.5 py-0.5 rounded-full bg-gold-100 text-forest-900 border border-gold-300">${d.budget}</span>
+            <p class="text-sm text-gray-700 mt-3 leading-relaxed">${d.bio}</p>
+            
+            <p class="text-xs font-bold uppercase text-forest-800 mt-4 mb-2">Click your recommended gift:</p>
+            <div class="space-y-2">
+              ${d.options.map((opt, oIdx) => `
+                <button onclick="selectDilemmaOption(${dIdx}, ${oIdx})" id="dil-${dIdx}-opt-${oIdx}"
+                  class="dil-group-${dIdx} w-full text-left p-2.5 rounded-xl text-xs sm:text-sm border border-cream-300 bg-white hover:border-forest-600 transition">
+                  ${opt}
+                </button>
+              `).join('')}
+            </div>
+          </div>
+          <p class="text-xs text-gray-500 mt-4 pt-3 border-t border-cream-200 italic">
+            Explain: Why is this better than the other two options?
+          </p>
+        </div>
+      `).join('');
+    }
+
+    function selectDilemmaOption(dIdx, oIdx) {
+      document.querySelectorAll(`.dil-group-${dIdx}`).forEach((btn, idx) => {
+        if (idx === oIdx) {
+          btn.classList.add('bg-forest-700', 'text-white', 'border-forest-700', 'font-semibold');
+          btn.classList.remove('bg-white', 'border-cream-300');
+        } else {
+          btn.classList.remove('bg-forest-700', 'text-white', 'border-forest-700', 'font-semibold');
+          btn.classList.add('bg-white', 'border-cream-300');
+        }
+      });
+    }
+
+    // ==========================================
+    // 8. STAGE 8: LIGHTNING ROUND
+    // ==========================================
+    function revealLightningAnswer() {
+      document.getElementById('lightningAnswerBox').classList.remove('hidden');
+    }
+
+    function nextLightningClue() {
+      currentLightningIdx = (currentLightningIdx + 1) % lightningClues.length;
+      const item = lightningClues[currentLightningIdx];
+      document.getElementById('lightningProgress').textContent = `Clue ${currentLightningIdx + 1} of ${lightningClues.length}`;
+      document.getElementById('lightningClue').textContent = item.clue;
+      document.getElementById('lightningAnswer').textContent = item.answer;
+      document.getElementById('lightningAnswerBox').classList.add('hidden');
+    }
+
+    // ==========================================
+    // 9. STAGE 9: COPY HOMEWORK
+    // ==========================================
+    function copyHomeworkText() {
+      const textToCopy = `🎄 HOMEWORK — Buying Christmas Presents (Level A2)
+
+✍️ Task 1: Write a Forum Reply (60–80 words)
+Reply to @WinterPlanner on FestiveThread:
+- Share your #1 rule for choosing good Christmas/New Year presents.
+- Share a short memory about a great gift you gave OR a funny gift mistake!
+- Use at least 6 target words/phrases: wish list, gift voucher, receipt, wrapping paper, on a tight budget, thoughtful, practical, last-minute, to exchange, to wrap.
+
+🎙️ Task 2: 1-Minute Voice Note
+Send a 60–90 second voice message about your real holiday shopping plan this year:
+- Who are you buying gifts for?
+- Are you on a tight budget or planning something special?
+- Do you already know what to buy, or are you waiting for their wish list?`;
+
+      const buffer = document.getElementById('clipboardBuffer');
+      buffer.value = textToCopy;
+      buffer.select();
+      try {
+        document.execCommand('copy');
+        const label = document.getElementById('copyHwLabel');
+        label.textContent = "Copied to Clipboard! ✓";
+        setTimeout(() => {
+          label.textContent = "Copy Homework for Chat";
+        }, 2500);
+      } catch (err) {
+        console.error('Copy failed', err);
+      }
+    }
+
+    // Boot up
+    window.addEventListener('DOMContentLoaded', initLesson);
+  </script>
+</body>
+</html>
